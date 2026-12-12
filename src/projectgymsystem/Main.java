@@ -32,7 +32,9 @@ public class Main {
 
                         if (subscriptionType < 1 || subscriptionType > 2) {
                             System.out.println("Invalid choice.");
-                        } else {
+                            break;
+                        }
+                        {
 
                             Subscription subscription;
                             System.out.println("Enter subscription id: ");
@@ -46,7 +48,7 @@ public class Main {
                             int TimeInMonth = input.nextInt();
 
                             if (subscriptionType == 1) {
-                                System.out.println("Max GYM accesstimes per month is 30 times! ");
+                                System.out.println("Max GYM access times per month is 30 times! ");
                                 
                                 subscription = new General(30, name, subscriptionId, pricePerMonth, TimeInMonth);
                                 list.add(subscription);
@@ -67,13 +69,10 @@ public class Main {
                                 list.add(subscription);
                                 System.out.println("subscription has been added to the list.");
 
-                            } else {
-                                System.err.println(" Invalid Choice!! ");
                             }
-
-                            break;
                         }
-                    case 2://Display subscribtion.
+                        break;
+                    case 2://Display subscription.
 
                         for (Subscription s : list) {
                             System.out.println(s);
@@ -96,15 +95,14 @@ public class Main {
                         String subscriptionId = input.next();
                         boolean removed = false;
                         for (int i = 0; i < list.size(); i++) {
-                            Subscription ele = list.get(i);
-                            if (ele.getId() == subscriptionId) {
+                            if (list.get(i).getId().equals(subscriptionId)) {
                                 list.remove(i);
+                                Subscription.setTotalSubscriptions(Subscription.getTotalSubscriptions() - 1);
                                 removed = true;
-
+                                break;
                             }
-                            break;
                         }
-                        if (removed == true) {
+                        if (removed) {
                             System.out.println("Subscription with id (" + subscriptionId + ") has been removed.");
                         } else {
                             System.out.println("No subscription with id (" + subscriptionId + ") is found.");
@@ -170,7 +168,7 @@ public class Main {
                                 break;
                             }
                         }//end loop
-                        if (found == false) {
+                        if (!found) {
                             System.out.println("Registration with ID (" + Id + ") not found");
                         }
                         break;
@@ -190,7 +188,7 @@ public class Main {
                             }
 
                         }
-                        if (isfound == false) {
+                        if (!isfound) {
                             System.out.println("Registration with id " + Id + " is not found");
                         }
                         break;
@@ -200,14 +198,13 @@ public class Main {
                         String mainSpecialization = input.nextLine();
                         System.out.println("Enter your id: ");
                         int idT = input.nextInt();
-                        System.out.println("Enter years of experince : ");
+                        System.out.println("Enter years of experience : ");
                         int year = input.nextInt();
 
                         input.nextLine();
                         System.out.println("Enter your name: ");
                         name = input.nextLine();
 
-//                       
                         System.out.println("Enter the number of certificate do you have : ");
                         int num = input.nextInt();
                         Certificate[] Certificate1 = new Certificate[num];
@@ -217,12 +214,11 @@ public class Main {
                             String n = input.nextLine();
                             System.out.print("for certificate " + (i + 1) + " enter certificate year: ");
                             int y = input.nextInt();
-                            if (y < 1990) {
-                                System.err.println("Invalid year ");
-                                break;
-                            } else {
-                                Certificate1[i] = new Certificate(n, y);
+                            while (y < 1990) {
+                                System.err.println("Invalid year. Enter a year from 1990 onwards: ");
+                                y = input.nextInt();
                             }
+                            Certificate1[i] = new Certificate(n, y);
                         }
                         Trainer t = new Trainer(year, idT, name, mainSpecialization, Certificate1);
                         trainer.add(t);
@@ -230,20 +226,20 @@ public class Main {
 
                         break;
 
-                    case 8:// about meals and extra sirvice
+                    case 8:// about meals and extra service
                         System.out.println(" 1. Calculate Calories\n"
                                 + " 2. Meals we have");
                         int ch = input.nextInt();
 
                         if (ch == 1) {
-                            System.out.println(" your Wight :");
+                            System.out.println(" Your weight :");
                             double W = input.nextDouble();
-                            System.out.println(" your Hight :");
+                            System.out.println(" Your height :");
                             int H = input.nextInt();
-                            System.out.println(" your Age :");
+                            System.out.println(" Your age :");
                             int A = input.nextInt();
                             ExtraService es = new ExtraService(W, H, A);
-                            System.out.println("The price for calculaite your calories :" + es.pay());
+                            System.out.println("The price for calculating your calories :" + es.pay());
 
                             System.out.println("the calories you need: " + es.calcCalories());
 
@@ -253,7 +249,7 @@ public class Main {
                             Meals.add(new MEALS(" Chicken pasta ", 34.5));
                             Meals.add(new MEALS(" Rice ", 20.0));
                             Meals.add(new MEALS(" Pizza ", 26.5));
-                            Meals.add(new MEALS(" Fruir salad ", 16.75));
+                            Meals.add(new MEALS(" Fruit salad ", 16.75));
                             Meals.add(new MEALS(" Salad ", 11.5));
 
                             for (int i = 0; i < Meals.size(); i++) {
@@ -264,7 +260,7 @@ public class Main {
                             int mealsN = input.nextInt();
                             mealsN = mealsN - 1;
 
-                            if (mealsN < 0 || mealsN > Meals.size()) {
+                            if (mealsN < 0 || mealsN >= Meals.size()) {
                                 System.err.println(" Invalid Choice! ");
 
                             } else {
@@ -280,7 +276,6 @@ public class Main {
                         WriteText wf = new WriteText();
                         wf.TextFile("Gym.txt");
                         if (trainer.isEmpty()) {
-                            ////////////////////////////////////////
                             System.out.println("No trainers yet.");
                         } else {
                             for (Trainer ele : trainer) {
@@ -309,14 +304,11 @@ public class Main {
                         System.err.println("Invalid Choice!");
                 }
             } catch (InputMismatchException ex) {
-                System.err.println(" Invalid input ! ");
-                input.nextLine();
-            } catch (NullPointerException ex) {
-                System.err.println(ex);
-            } catch (ClassCastException ex) {
-                System.err.println(ex);
+                System.err.println("Invalid input: please enter a number.");
+                input.nextLine(); // discard the wrong input
+                choice = 0;       // show the menu again
             } catch (Exception ex) {
-                System.err.println(ex);
+                System.err.println("Something went wrong: " + ex.getMessage());
             }
         } while (12 != choice);
 
@@ -324,13 +316,13 @@ public class Main {
 
     public static void menu() {
         System.out.print(
-                "\n1.  Add subscribtion.\n"
-                + "2.  Display subscribtion.\n"
-                + "3.  Remove subscribtion.\n"
+                "\n1.  Add subscription.\n"
+                + "2.  Display subscription.\n"
+                + "3.  Remove subscription.\n"
                 + "4.  New Registration.\n"
                 + "5.  Show Registration.\n"
                 + "6.  Cancel Registration.\n"
-                + "7.  join as a trainer.\n"
+                + "7.  Join as a trainer.\n"
                 + "8.  Extra Service. \n"
                 + "9.  Save Trainers.\n"
                 + "10. Read Trainers.\n"
