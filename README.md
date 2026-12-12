@@ -1,5 +1,12 @@
 # Gym Management System
 
+
+## 👀 How to run it
+1. Install [Apache NetBeans](https://netbeans.apache.org/) with a JDK.
+2. Click **Code → Download ZIP** on this page and extract it.
+3. In NetBeans choose **File → Open Project**, select the folder, then press **Run ▶**.
+4. The menu appears in the console: type a number to choose an option. Option 11 opens the JavaFX window, which needs JavaFX installed.
+
 ## Overview
 
 Gym Management System is a Java-based application developed to simulate the management of a fitness club. The system helps manage gym memberships, member registrations, trainer information, and additional fitness services through a simple menu-driven interface.
