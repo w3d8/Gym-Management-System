@@ -69,7 +69,7 @@ The system provides several services that help manage gym operations, including:
 - ArrayList Collections
 - Exception Handling
 - File Handling (I/O)
-- Java GUI
+- JavaFX (GUI)
 
 ---
 
@@ -243,21 +243,21 @@ Responsibilities:
 
 ### 1. Download the Project
 
-Download the project files.
+Click **Code → Download ZIP** on this page and extract it.
 ```
 Gym-Management-System
 │
 ├── src
 │   └── projectgymsystem
 │       ├── Main.java
-│       ├── GymSystem.java
 │       ├── Member.java
+│       ├── Trainer.java
 │       └── Other Classes...
 │
 ├── nbproject
 ├── build.xml
 ├── manifest.mf
-└──  README.md
+└── README.md
 ```
 
 ### 2. Open the Project
@@ -289,9 +289,9 @@ The main menu provides the following options:
 7. Join as Trainer
 8. Extra Services
 9. Save Trainers
- 10. Read Trainers
- 11. GUI
- 12. Exit
+10. Read Trainers
+11. GUI
+12. Exit
 
 ---
 
